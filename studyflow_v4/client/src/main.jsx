@@ -698,7 +698,12 @@ function Auth({ onLogin }) {
   return (
     <div className="auth">
       <div className="authbox">
-        <div className="brand">Study<span>Flow</span></div>
+        <div style={{ textAlign: "center", marginBottom: "22px" }}>
+          <div className="eyebrow" style={{ justifyContent: "center", marginBottom: "6px" }}>
+            STUDENT OS // v4.1
+          </div>
+          <div className="brand" style={{ fontSize: "28px", alignItems: "center" }}>Study<span>Flow</span></div>
+        </div>
 
         {mode === "login" && (
           <>
@@ -852,6 +857,217 @@ function Auth({ onLogin }) {
       </div>
     </div>
   );
+}
+
+// ==============================================================================
+// 3D Glass & Tactical Vector Icons System
+// ==============================================================================
+
+function IconDashboard3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dbTop" x1="16" y1="2" x2="16" y2="14" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#A5B4FC" />
+          <stop offset="1" stopColor="#6366F1" />
+        </linearGradient>
+        <linearGradient id="dbLeft" x1="4" y1="10" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#4F46E5" />
+          <stop offset="1" stopColor="#312E81" />
+        </linearGradient>
+        <linearGradient id="dbRight" x1="28" y1="10" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#6366F1" />
+          <stop offset="1" stopColor="#4338CA" />
+        </linearGradient>
+      </defs>
+      <path d="M16 3L28 9.5L16 16L4 9.5L16 3Z" fill="url(#dbTop)" />
+      <path d="M4 9.5L16 16V28L4 21.5V9.5Z" fill="url(#dbLeft)" />
+      <path d="M16 16L28 9.5V21.5L16 28V16Z" fill="url(#dbRight)" />
+      <path d="M16 3L28 9.5L16 16L4 9.5L16 3Z" stroke="rgba(255,255,255,0.5)" strokeWidth="0.8" />
+      <circle cx="16" cy="9.5" r="2.5" fill="#FFFFFF" opacity="0.9" />
+    </svg>
+  );
+}
+
+function IconTasks3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="taskBoard" x1="5" y1="5" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#1E293B" />
+          <stop offset="1" stopColor="#0F172A" />
+        </linearGradient>
+        <linearGradient id="taskSheet" x1="7" y1="8" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#E2E8F0" />
+        </linearGradient>
+        <linearGradient id="taskCheck" x1="15" y1="15" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#34D399" />
+          <stop offset="1" stopColor="#059669" />
+        </linearGradient>
+      </defs>
+      <rect x="5" y="5" width="22" height="24" rx="4" fill="url(#taskBoard)" />
+      <rect x="5" y="5" width="22" height="24" rx="4" stroke="rgba(255,255,255,0.18)" strokeWidth="0.8" />
+      <rect x="7.5" y="8" width="17" height="19" rx="2.5" fill="url(#taskSheet)" />
+      <rect x="11" y="3" width="10" height="4.5" rx="1.5" fill="#94A3B8" stroke="#475569" strokeWidth="0.8" />
+      <circle cx="16" cy="5.2" r="1.2" fill="#334155" />
+      <rect x="10" y="12" width="12" height="1.8" rx="0.9" fill="#94A3B8" opacity="0.6" />
+      <rect x="10" y="16" width="7" height="1.8" rx="0.9" fill="#94A3B8" opacity="0.6" />
+      <circle cx="21" cy="21" r="6" fill="url(#taskCheck)" />
+      <path d="M18.5 21L20.2 22.8L23.8 19.2" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconSubjects3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bookBottom" x1="4" y1="18" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#3B82F6" />
+          <stop offset="1" stopColor="#1D4ED8" />
+        </linearGradient>
+        <linearGradient id="bookTop" x1="6" y1="8" x2="26" y2="18" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#8B5CF6" />
+          <stop offset="1" stopColor="#6D28D9" />
+        </linearGradient>
+      </defs>
+      <path d="M6 19L26 15V22L6 26V19Z" fill="url(#bookBottom)" />
+      <path d="M6 19L26 15L24 13L4 17L6 19Z" fill="#60A5FA" />
+      <path d="M26 15L27 16V22L26 22V15Z" fill="#CBD5E1" />
+      <path d="M5 11L25 7V14L5 18V11Z" fill="url(#bookTop)" />
+      <path d="M5 11L25 7L23 5L3 9L5 11Z" fill="#A78BFA" />
+      <path d="M25 7L26 8V14L25 14V7Z" fill="#FFFFFF" />
+      <path d="M12 9V17L14.5 15.2L17 17V8" fill="#F59E0B" />
+    </svg>
+  );
+}
+
+function IconSchedule3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="calBg" x1="5" y1="7" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#E2E8F0" />
+        </linearGradient>
+        <linearGradient id="calHeader" x1="5" y1="5" x2="27" y2="12" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#EF4444" />
+          <stop offset="1" stopColor="#B91C1C" />
+        </linearGradient>
+      </defs>
+      <rect x="5" y="7" width="22" height="21" rx="4" fill="url(#calBg)" />
+      <rect x="5" y="7" width="22" height="21" rx="4" stroke="rgba(0,0,0,0.12)" strokeWidth="0.8" />
+      <path d="M5 11C5 8.79086 6.79086 7 9 7H23C25.2091 7 27 8.79086 27 11V13H5V11Z" fill="url(#calHeader)" />
+      <rect x="9" y="3.5" width="2.5" height="5" rx="1.25" fill="#475569" stroke="#94A3B8" strokeWidth="0.6" />
+      <rect x="20.5" y="3.5" width="2.5" height="5" rx="1.25" fill="#475569" stroke="#94A3B8" strokeWidth="0.6" />
+      <circle cx="10" cy="17" r="1.5" fill="#94A3B8" />
+      <circle cx="16" cy="17" r="1.5" fill="#94A3B8" />
+      <circle cx="22" cy="17" r="1.5" fill="#94A3B8" />
+      <circle cx="10" cy="22" r="1.5" fill="#94A3B8" />
+      <rect x="13.5" y="19.5" width="5" height="5" rx="1.5" fill="#6366F1" />
+      <circle cx="22" cy="22" r="1.5" fill="#94A3B8" />
+    </svg>
+  );
+}
+
+function IconFocus3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="stopwatchRim" x1="4" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#E2E8F0" />
+          <stop offset="0.5" stopColor="#94A3B8" />
+          <stop offset="1" stopColor="#475569" />
+        </linearGradient>
+        <linearGradient id="stopwatchFace" x1="7" y1="9" x2="25" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#0F172A" />
+          <stop offset="1" stopColor="#1E293B" />
+        </linearGradient>
+      </defs>
+      <rect x="14" y="2" width="4" height="4" rx="1" fill="#94A3B8" />
+      <rect x="13" y="1" width="6" height="2" rx="0.8" fill="#CBD5E1" />
+      <rect x="22.5" y="4.5" width="3" height="3" rx="0.8" transform="rotate(35 22.5 4.5)" fill="#94A3B8" />
+      <circle cx="16" cy="18" r="12" fill="url(#stopwatchRim)" />
+      <circle cx="16" cy="18" r="9.5" fill="url(#stopwatchFace)" />
+      <circle cx="16" cy="18" r="7.5" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 2" opacity="0.6" />
+      <line x1="16" y1="18" x2="16" y2="12" stroke="#F59E0B" strokeWidth="1.6" strokeLinecap="round" />
+      <line x1="16" y1="18" x2="20" y2="18" stroke="#38BDF8" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="16" cy="18" r="1.8" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function IconStats3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bar1" x1="6" y1="18" x2="11" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#38BDF8" />
+          <stop offset="1" stopColor="#0284C7" />
+        </linearGradient>
+        <linearGradient id="bar2" x1="13" y1="12" x2="18" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#818CF8" />
+          <stop offset="1" stopColor="#4F46E5" />
+        </linearGradient>
+        <linearGradient id="bar3" x1="20" y1="6" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#34D399" />
+          <stop offset="1" stopColor="#059669" />
+        </linearGradient>
+      </defs>
+      <rect x="5" y="19" width="6" height="9" rx="1.5" fill="url(#bar1)" />
+      <path d="M5 20.5L8 19L11 20.5L8 22L5 20.5Z" fill="#BAE6FD" />
+      <rect x="13" y="13" width="6" height="15" rx="1.5" fill="url(#bar2)" />
+      <path d="M13 14.5L16 13L19 14.5L16 16L13 14.5Z" fill="#C7D2FE" />
+      <rect x="21" y="7" width="6" height="21" rx="1.5" fill="url(#bar3)" />
+      <path d="M21 8.5L24 7L27 8.5L24 10L21 8.5Z" fill="#A7F3D0" />
+      <path d="M6 16L14 10L23 4" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M19 4H23V8" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconProfile3D() {
+  return (
+    <svg className="icon-3d" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="profHead" x1="10" y1="4" x2="22" y2="16" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F472B6" />
+          <stop offset="1" stopColor="#DB2777" />
+        </linearGradient>
+        <linearGradient id="profBody" x1="6" y1="16" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#818CF8" />
+          <stop offset="1" stopColor="#4F46E5" />
+        </linearGradient>
+      </defs>
+      <circle cx="16" cy="16" r="14" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+      <circle cx="16" cy="10" r="5" fill="url(#profHead)" />
+      <circle cx="14.5" cy="8.5" r="1.5" fill="#FFFFFF" opacity="0.6" />
+      <path d="M6.5 25C6.5 20.5 10.5 17 16 17C21.5 17 25.5 20.5 25.5 25C25.5 26.5 24 27.5 22.5 27.5H9.5C8 27.5 6.5 26.5 6.5 25Z" fill="url(#profBody)" />
+      <path d="M8 24C9.5 20 12.5 18 16 18C19.5 18 22.5 20 24 24" stroke="rgba(255,255,255,0.3)" strokeWidth="0.8" />
+    </svg>
+  );
+}
+
+function Icon3D({ name }) {
+  switch (name) {
+    case "dashboard":
+      return <IconDashboard3D />;
+    case "tasks":
+      return <IconTasks3D />;
+    case "subjects":
+      return <IconSubjects3D />;
+    case "schedule":
+      return <IconSchedule3D />;
+    case "focus":
+      return <IconFocus3D />;
+    case "stats":
+      return <IconStats3D />;
+    case "profile":
+      return <IconProfile3D />;
+    default:
+      return <IconDashboard3D />;
+  }
 }
 
 function App({ user, onLogout }) {
@@ -1366,13 +1582,13 @@ function App({ user, onLogout }) {
   }, [tasks, search, filter, todayStr]);
 
   const nav = [
-    ["dashboard", "⌂", "لوحة التحكم"],
-    ["tasks", "✓", "المهام"],
-    ["subjects", "◫", "المواد"],
-    ["schedule", "▦", "الجدول"],
-    ["focus", "◷", "التركيز"],
-    ["stats", "▣", "الإحصائيات"],
-    ["profile", "●", "الملف الشخصي"]
+    ["dashboard", "dashboard", "لوحة التحكم"],
+    ["tasks", "tasks", "المهام"],
+    ["subjects", "subjects", "المواد والمناهج"],
+    ["schedule", "schedule", "الجدول الأسبوعي"],
+    ["focus", "focus", "مؤقت التركيز"],
+    ["stats", "stats", "التحليلات"],
+    ["profile", "profile", "الملف الشخصي"]
   ];
 
   function handleLogout() {
@@ -1405,8 +1621,10 @@ function App({ user, onLogout }) {
               className={page === n[0] ? "active" : ""}
               onClick={() => go(n[0])}
             >
-              <b>{n[1]}</b>
-              {n[2]}
+              <b className="nav-icon-wrapper">
+                <Icon3D name={n[1]} />
+              </b>
+              <span>{n[2]}</span>
             </button>
           ))}
         </nav>
@@ -1451,6 +1669,7 @@ function App({ user, onLogout }) {
           </div>
         </header>
 
+        <div key={page} className="page-transition-wrapper">
         {page === "dashboard" && (
           <Dashboard
             tasks={tasks}
@@ -1835,7 +2054,12 @@ function App({ user, onLogout }) {
                   <div className={isToday ? "daycol is-today" : "daycol"} key={day}>
                     <h3>
                       {day}
-                      {isToday && <span className="day-badge-today">اليوم</span>}
+                      {isToday && (
+                        <span className="day-badge-today">
+                          <span className="live-dot" style={{ width: "5px", height: "5px", display: "inline-block", marginInlineEnd: "4px" }} />
+                          اليوم
+                        </span>
+                      )}
                     </h3>
                     {daySlots.map((x) => (
                       <div className="slot" key={x.id}>
@@ -1999,9 +2223,53 @@ function App({ user, onLogout }) {
                 </div>
               )}
 
-              <div className="timer">
-                {String(Math.floor(sec / 60)).padStart(2, "0")}:
-                {String(sec % 60).padStart(2, "0")}
+              {/* Living Telemetry Dial */}
+              <div className="focus-telemetry-dial">
+                <svg className="focus-svg-ring" viewBox="0 0 280 280">
+                  <circle className="focus-svg-bg" cx="140" cy="140" r="120" />
+                  <circle
+                    className="focus-svg-progress"
+                    cx="140"
+                    cy="140"
+                    r="120"
+                    strokeDasharray={2 * Math.PI * 120}
+                    strokeDashoffset={
+                      2 * Math.PI * 120 *
+                      (1 -
+                        (focusDuration * 60 > 0
+                          ? Math.max(0, Math.min(1, (focusDuration * 60 - sec) / (focusDuration * 60)))
+                          : 0))
+                    }
+                  />
+                </svg>
+                <div className="focus-dial-content">
+                  <span className="focus-dial-mode">
+                    {focusMode === "pomodoro" ? "جلسة تركيز دراسي" : "فترة استراحة"}
+                  </span>
+                  <div className="timer">
+                    {String(Math.floor(sec / 60)).padStart(2, "0")}:
+                    {String(sec % 60).padStart(2, "0")}
+                  </div>
+                  {running ? (
+                    <>
+                      <div className="focus-wave" title="موجات التركيز">
+                        <span className="wave-bar" />
+                        <span className="wave-bar" />
+                        <span className="wave-bar" />
+                        <span className="wave-bar" />
+                        <span className="wave-bar" />
+                      </div>
+                      <span className="focus-dial-status">
+                        <span className="live-dot" />
+                        جلسة جارية
+                      </span>
+                    </>
+                  ) : (
+                    <span className="focus-dial-status" style={{ opacity: 0.75 }}>
+                      جاهز للبدء
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div style={{ display: "flex", justifyContent: "center", gap: "10px" }}>
@@ -2128,6 +2396,7 @@ function App({ user, onLogout }) {
             </div>
           </section>
         )}
+        </div>
       </main>
     </div>
   );
@@ -2137,6 +2406,18 @@ function Dashboard({ tasks, done, subjects, schedule, stats, go, toggle }) {
   const next = tasks.find((t) => !t.done);
   const todayArabic = getTodayArabicDay();
   const todayLectures = schedule.filter((x) => x.day === todayArabic);
+  const currentHour = new Date().getHours();
+  const greetingPeriod =
+    currentHour < 12
+      ? "صباح الهمّة والنشاط ☀️"
+      : currentHour < 17
+      ? "طاب يومك بالتركيز والإنجاز 🌤️"
+      : "مساء التميّز والهدوء 🌙";
+
+  const completionRate = stats.completionRate || 0;
+  const radius = 54;
+  const circumference = 2 * Math.PI * radius;
+  const strokeOffset = circumference * (1 - Math.max(0, Math.min(100, completionRate)) / 100);
 
   return (
     <>
@@ -2151,27 +2432,45 @@ function Dashboard({ tasks, done, subjects, schedule, stats, go, toggle }) {
 
       <section className="hero">
         <div>
-          <span className="pill light">لوحة اليوم · {todayArabic}</span>
+          <span className="pill light">
+            <span className="live-dot" style={{ width: "6px", height: "6px" }} />
+            {greetingPeriod} · {todayArabic}
+          </span>
           <h2>{next ? `ابدأ بـ: ${next.name}` : "أحسنت! أنجزت كل مهامك اليوم 🎉"}</h2>
           <p>
             {done} من {tasks.length} مهام مكتملة — لديك اليوم {todayLectures.length} محاضرات مجدولة.
           </p>
-          <div style={{ display: "flex", gap: "10px", marginTop: "15px" }}>
+          <div style={{ display: "flex", gap: "10px", marginTop: "18px", flexWrap: "wrap" }}>
             <button className="heroBtn" onClick={() => go(next ? "tasks" : "stats")}>
               {next ? "إدارة المهام" : "عرض الإحصائيات"} →
             </button>
             <button
               className="heroBtn"
-              style={{ background: "rgba(255,255,255,0.2)", color: "#fff", border: "1px solid rgba(255,255,255,0.4)" }}
+              style={{ background: "rgba(255,255,255,0.15)", color: "#fff", border: "1px solid rgba(255,255,255,0.3)" }}
               onClick={() => go("focus")}
             >
               ⏱ جلسة تركيز (Pomodoro)
             </button>
           </div>
         </div>
-        <div className="ring">
-          <b>{stats.completionRate || 0}%</b>
-          <small>إنجاز المهام</small>
+        <div className="ring-container">
+          <svg className="ring-svg" viewBox="0 0 130 130">
+            <circle className="ring-bg" cx="65" cy="65" r={radius} strokeWidth="8" />
+            <circle
+              className="ring-progress"
+              cx="65"
+              cy="65"
+              r={radius}
+              strokeWidth="8"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeOffset}
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="ring-content">
+            <b>{completionRate}%</b>
+            <small>إنجاز المهام</small>
+          </div>
         </div>
       </section>
 
