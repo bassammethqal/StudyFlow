@@ -648,11 +648,10 @@ const ambientEngine = {
         rumble.start();
         this.nodes.push(rumble, lowpass);
 
-        // Periodic subtle crackle pops
+        // Periodic gentle crackle pop every ~10 seconds
         const crackleInterval = setInterval(() => {
           if (!this.ctx || !this.masterGain) return;
-          if (Math.random() > 0.65) return;
-          const popDur = 0.03 + Math.random() * 0.04;
+          const popDur = 0.025 + Math.random() * 0.03;
           const popBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * popDur), ctx.sampleRate);
           const popData = popBuf.getChannelData(0);
           for (let i = 0; i < popData.length; i++) {
@@ -662,14 +661,14 @@ const ambientEngine = {
           popSrc.buffer = popBuf;
           const hp = ctx.createBiquadFilter();
           hp.type = "highpass";
-          hp.frequency.value = 1400 + Math.random() * 1200;
+          hp.frequency.value = 1400 + Math.random() * 900;
           const popGain = ctx.createGain();
-          popGain.gain.value = 0.25 + Math.random() * 0.35;
+          popGain.gain.value = 0.12 + Math.random() * 0.12;
           popSrc.connect(hp);
           hp.connect(popGain);
           popGain.connect(master);
           popSrc.start();
-        }, 220);
+        }, 10000);
         this.intervals.push(crackleInterval);
       } else if (type === "alpha10") {
         // 10 Hz Alpha Binaural Beats (200 Hz Left, 210 Hz Right)
