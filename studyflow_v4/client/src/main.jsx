@@ -1074,6 +1074,7 @@ function App({ user, onLogout }) {
   const { showToast, askConfirm } = useUI();
   const [currentUser, setCurrentUser] = useState(user);
   const [page, setPage] = useState("dashboard");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [tasks, setTasks] = useState([]);
   const [subjects, setSubjects] = useState([]);
   const [schedule, setSchedule] = useState([]);
@@ -1609,17 +1610,34 @@ function App({ user, onLogout }) {
 
   return (
     <div className={dark ? "app dark" : "app"}>
-      <aside>
-        <div className="logo">
-          Study<span>Flow</span>
-          <small>Student OS</small>
+      <div
+        className={`mobile-drawer-backdrop ${mobileNavOpen ? "open" : ""}`}
+        onClick={() => setMobileNavOpen(false)}
+        aria-hidden="true"
+      />
+      <aside className={mobileNavOpen ? "open" : ""}>
+        <div className="aside-top-row">
+          <div className="logo">
+            Study<span>Flow</span>
+            <small>Student OS</small>
+          </div>
+          <button
+            className="mobile-drawer-close"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="إغلاق القائمة"
+          >
+            ✕
+          </button>
         </div>
         <nav>
           {nav.map((n) => (
             <button
               key={n[0]}
               className={page === n[0] ? "active" : ""}
-              onClick={() => go(n[0])}
+              onClick={() => {
+                go(n[0]);
+                setMobileNavOpen(false);
+              }}
             >
               <b className="nav-icon-wrapper">
                 <Icon3D name={n[1]} />
@@ -1639,18 +1657,27 @@ function App({ user, onLogout }) {
 
       <main>
         <header>
-          <div>
-            <div className="eyebrow">STUDYFLOW 4.1</div>
-            <h1>
-              {page === "dashboard"
-                ? `مرحباً، ${currentUser.name} 👋`
-                : nav.find((n) => n[0] === page)?.[2]}
-            </h1>
-            <small>
-              {page === "dashboard"
-                ? "نظّم دراستك، وخلّ الإنجاز عادة يومية."
-                : "كل أدواتك الدراسية في مكان واحد بتنظيم واقعي."}
-            </small>
+          <div className="header-title-group">
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="فتح القائمة"
+            >
+              ☰
+            </button>
+            <div>
+              <div className="eyebrow">STUDYFLOW 4.1</div>
+              <h1>
+                {page === "dashboard"
+                  ? `مرحباً، ${currentUser.name} 👋`
+                  : nav.find((n) => n[0] === page)?.[2]}
+              </h1>
+              <small>
+                {page === "dashboard"
+                  ? "نظّم دراستك، وخلّ الإنجاز عادة يومية."
+                  : "كل أدواتك الدراسية في مكان واحد بتنظيم واقعي."}
+              </small>
+            </div>
           </div>
           <div className="header-actions">
             <button
