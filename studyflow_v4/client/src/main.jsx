@@ -1277,7 +1277,11 @@ function App({ user, onLogout }) {
 
   // Focus Pomodoro states
   const [focusMode, setFocusMode] = useState("pomodoro"); // pomodoro | shortBreak | longBreak
-  const [focusDuration, setFocusDuration] = useState(25); // minutes
+  const [focusMinutes, setFocusMinutes] = useState(25); // user-selected focus minutes
+  const [breakMinutes, setBreakMinutes] = useState(5); // user-selected break minutes
+  const [totalSessions, setTotalSessions] = useState(4); // number of sessions
+  const [currentSession, setCurrentSession] = useState(1); // active session index
+  const [focusDuration, setFocusDuration] = useState(25); // active timer duration in minutes
   const [sec, setSec] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const [focusSubjectId, setFocusSubjectId] = useState("");
@@ -1375,11 +1379,10 @@ function App({ user, onLogout }) {
       });
     }, 1000);
     return () => clearInterval(x);
-  }, [running, focusMode, focusDuration, focusSubjectId, focusTaskId]);
+  }, [running, focusMode, focusDuration, focusMinutes, breakMinutes, totalSessions, currentSession, focusSubjectId, focusTaskId]);
 
   async function handleFocusSessionComplete() {
     if (focusMode === "pomodoro") {
-      showToast("🎉 أحسنت! اكتملت جلسة التركيز بنجاح وتم تسجيل وقت دراستك!", "success");
       try {
         await api("/focus", {
           method: "POST",
@@ -1395,22 +1398,60 @@ function App({ user, onLogout }) {
         console.error("Focus log error:", e);
         showToast("تعذر تسجيل وقت التركيز: " + (e.message || "خطأ غير متوقع"), "error");
       }
+
+      if (currentSession < totalSessions) {
+        showToast(
+          `🎉 اكتملت الجلسة ${currentSession} من ${totalSessions}! حان وقت الاستراحة (${breakMinutes} دقيقة) ☕`,
+          "success"
+        );
+        setFocusMode("shortBreak");
+        setFocusDuration(breakMinutes);
+        setSec(breakMinutes * 60);
+      } else {
+        showToast(
+          `🏆 رائع! أتممت جميع الجلسات (${totalSessions} جلسات) بنجاح!`,
+          "success"
+        );
+        setCurrentSession(1);
+        setFocusDuration(focusMinutes);
+        setSec(focusMinutes * 60);
+      }
     } else {
-      showToast("☕ انتهت فترة الاستراحة! هل أنت مستعد للتركيز مجدداً؟", "info");
+      const nextSession = Math.min(totalSessions, currentSession + 1);
+      setCurrentSession(nextSession);
+      setFocusMode("pomodoro");
+      setFocusDuration(focusMinutes);
+      setSec(focusMinutes * 60);
+      showToast(`☕ انتهت الاستراحة! ابدأ الجلسة ${nextSession} من ${totalSessions} 🎯`, "info");
     }
   }
 
   function changeFocusMode(mode, defaultMins) {
     setRunning(false);
     setFocusMode(mode);
-    setFocusDuration(defaultMins);
-    setSec(defaultMins * 60);
+    const mins = mode === "pomodoro" ? focusMinutes : mode === "shortBreak" ? breakMinutes : defaultMins;
+    setFocusDuration(mins);
+    setSec(mins * 60);
   }
 
   function setCustomFocusDuration(mins) {
+    const valid = Math.max(1, Math.min(180, Number(mins) || 25));
     setRunning(false);
-    setFocusDuration(mins);
-    setSec(mins * 60);
+    setFocusMinutes(valid);
+    if (focusMode === "pomodoro") {
+      setFocusDuration(valid);
+      setSec(valid * 60);
+    }
+  }
+
+  function setCustomBreakDuration(mins) {
+    const valid = Math.max(1, Math.min(60, Number(mins) || 5));
+    setRunning(false);
+    setBreakMinutes(valid);
+    if (focusMode === "shortBreak") {
+      setFocusDuration(valid);
+      setSec(valid * 60);
+    }
   }
 
   function note(x, type = "info") {
@@ -2394,28 +2435,71 @@ function App({ user, onLogout }) {
                   : "خذ نفساً عميقاً، اشرب بعض الماء، وابتعد قليلاً عن الشاشة."}
               </p>
 
+              <div className="focus-session-pill">
+                <span className="pill">
+                  الجلسة {currentSession} من {totalSessions}
+                </span>
+              </div>
+
               {focusMode === "pomodoro" && (
                 <div className="focus-presets">
                   <button
-                    className={focusDuration === 25 ? "active" : ""}
+                    className={focusMinutes === 25 ? "active" : ""}
                     onClick={() => setCustomFocusDuration(25)}
                   >
                     25 دقيقة
                   </button>
                   <button
-                    className={focusDuration === 45 ? "active" : ""}
+                    className={focusMinutes === 45 ? "active" : ""}
                     onClick={() => setCustomFocusDuration(45)}
                   >
                     45 دقيقة
                   </button>
                   <button
-                    className={focusDuration === 50 ? "active" : ""}
+                    className={focusMinutes === 50 ? "active" : ""}
                     onClick={() => setCustomFocusDuration(50)}
                   >
                     50 دقيقة
                   </button>
                 </div>
               )}
+
+              <div className="focus-planner-grid">
+                <label className="focus-planner-field">
+                  <span>⏱ مدة الجلسة (د)</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="180"
+                    value={focusMinutes}
+                    onChange={(e) => setCustomFocusDuration(e.target.value)}
+                  />
+                </label>
+                <label className="focus-planner-field">
+                  <span>🔁 عدد الجلسات</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="12"
+                    value={totalSessions}
+                    onChange={(e) => {
+                      const val = Math.max(1, Math.min(12, Number(e.target.value) || 1));
+                      setTotalSessions(val);
+                      if (currentSession > val) setCurrentSession(1);
+                    }}
+                  />
+                </label>
+                <label className="focus-planner-field">
+                  <span>☕ الاستراحة (د)</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="60"
+                    value={breakMinutes}
+                    onChange={(e) => setCustomBreakDuration(e.target.value)}
+                  />
+                </label>
+              </div>
 
               {focusMode === "pomodoro" && (
                 <div className="focus-link-select">
