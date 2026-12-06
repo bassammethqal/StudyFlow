@@ -1537,6 +1537,123 @@ button:active {
   100% { transform: scaleY(1.2); opacity: 1; }
 }
 
+/* Ambient Focus Sounds Panel */
+.ambient-panel {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  text-align: right;
+}
+
+.app.dark .ambient-panel {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: var(--line);
+}
+
+.ambient-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ambient-stop-btn {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--danger);
+  background: var(--danger-tint);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.ambient-stop-btn:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.ambient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 540px) {
+  .ambient-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ambient-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+}
+
+.ambient-btn:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.ambient-btn.active {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  box-shadow: 0 0 18px var(--brand-glow);
+}
+
+.ambient-emoji {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.ambient-btn b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ambient-btn small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ambient-volume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ambient-volume input[type="range"] {
+  flex: 1;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.ambient-volume b {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--brand);
+  min-width: 38px;
+  text-align: left;
+}
+
 .smallbtn {
   margin-inline-start: 6px;
 }

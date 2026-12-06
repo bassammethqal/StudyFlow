@@ -547,6 +547,168 @@ function playChime() {
   }
 }
 
+// ==============================================================================
+// Web Audio API Ambient Focus Sound Engine (Rain, Fire, Alpha 10Hz)
+// ==============================================================================
+const ambientEngine = {
+  ctx: null,
+  masterGain: null,
+  nodes: [],
+  intervals: [],
+
+  stop() {
+    this.intervals.forEach((id) => clearInterval(id));
+    this.intervals = [];
+    this.nodes.forEach((n) => {
+      try {
+        if (typeof n.stop === "function") n.stop();
+        n.disconnect();
+      } catch {}
+    });
+    this.nodes = [];
+  },
+
+  setVolume(val) {
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setTargetAtTime(val, this.ctx.currentTime, 0.05);
+    }
+  },
+
+  play(type, volume = 0.45) {
+    this.stop();
+    if (!type) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!this.ctx) {
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx.state === "suspended") {
+        this.ctx.resume();
+      }
+
+      const ctx = this.ctx;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(volume, ctx.currentTime);
+      master.connect(ctx.destination);
+      this.masterGain = master;
+      this.nodes.push(master);
+
+      if (type === "rain") {
+        // Pink-ish noise buffer for natural steady rain
+        const bufferSize = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 1100;
+
+        noise.connect(filter);
+        filter.connect(master);
+        noise.start();
+        this.nodes.push(noise, filter);
+      } else if (type === "fire") {
+        // Warm brown noise hearth rumble
+        const bufferSize = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = data[i];
+          data[i] *= 1.8;
+        }
+        const rumble = ctx.createBufferSource();
+        rumble.buffer = buffer;
+        rumble.loop = true;
+
+        const lowpass = ctx.createBiquadFilter();
+        lowpass.type = "lowpass";
+        lowpass.frequency.value = 260;
+
+        rumble.connect(lowpass);
+        lowpass.connect(master);
+        rumble.start();
+        this.nodes.push(rumble, lowpass);
+
+        // Periodic subtle crackle pops
+        const crackleInterval = setInterval(() => {
+          if (!this.ctx || !this.masterGain) return;
+          if (Math.random() > 0.65) return;
+          const popDur = 0.03 + Math.random() * 0.04;
+          const popBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * popDur), ctx.sampleRate);
+          const popData = popBuf.getChannelData(0);
+          for (let i = 0; i < popData.length; i++) {
+            popData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (popData.length * 0.25));
+          }
+          const popSrc = ctx.createBufferSource();
+          popSrc.buffer = popBuf;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 1400 + Math.random() * 1200;
+          const popGain = ctx.createGain();
+          popGain.gain.value = 0.25 + Math.random() * 0.35;
+          popSrc.connect(hp);
+          hp.connect(popGain);
+          popGain.connect(master);
+          popSrc.start();
+        }, 220);
+        this.intervals.push(crackleInterval);
+      } else if (type === "alpha10") {
+        // 10 Hz Alpha Binaural Beats (200 Hz Left, 210 Hz Right)
+        const oscLeft = ctx.createOscillator();
+        const oscRight = ctx.createOscillator();
+        oscLeft.type = "sine";
+        oscRight.type = "sine";
+        oscLeft.frequency.value = 200;
+        oscRight.frequency.value = 210;
+
+        const alphaGain = ctx.createGain();
+        alphaGain.gain.value = 0.28;
+
+        if (typeof ctx.createStereoPanner === "function") {
+          const panL = ctx.createStereoPanner();
+          const panR = ctx.createStereoPanner();
+          panL.pan.value = -1;
+          panR.pan.value = 1;
+          oscLeft.connect(panL);
+          oscRight.connect(panR);
+          panL.connect(alphaGain);
+          panR.connect(alphaGain);
+          this.nodes.push(panL, panR);
+        } else {
+          oscLeft.connect(alphaGain);
+          oscRight.connect(alphaGain);
+        }
+
+        alphaGain.connect(master);
+        oscLeft.start();
+        oscRight.start();
+        this.nodes.push(oscLeft, oscRight, alphaGain);
+      }
+    } catch (e) {
+      console.warn("Ambient sound error:", e);
+    }
+  }
+};
+
 function Auth({ onLogin }) {
   const { showToast } = useUI();
   const [mode, setMode] = useState("login");
@@ -1121,6 +1283,28 @@ function App({ user, onLogout }) {
   const [running, setRunning] = useState(false);
   const [focusSubjectId, setFocusSubjectId] = useState("");
   const [focusTaskId, setFocusTaskId] = useState("");
+  const [ambientSound, setAmbientSound] = useState(null); // null | 'rain' | 'fire' | 'alpha10'
+  const [ambientVolume, setAmbientVolume] = useState(0.45);
+
+  useEffect(() => {
+    return () => ambientEngine.stop();
+  }, []);
+
+  function toggleAmbientSound(type) {
+    if (ambientSound === type) {
+      ambientEngine.stop();
+      setAmbientSound(null);
+    } else {
+      ambientEngine.play(type, ambientVolume);
+      setAmbientSound(type);
+    }
+  }
+
+  function handleAmbientVolume(val) {
+    const num = Number(val);
+    setAmbientVolume(num);
+    ambientEngine.setVolume(num);
+  }
 
   const load = async () => {
     try {
@@ -2330,6 +2514,64 @@ function App({ user, onLogout }) {
                 >
                   ↺ إعادة ضبط
                 </button>
+              </div>
+
+              {/* Ambient Focus Sounds Selector */}
+              <div className="ambient-panel">
+                <div className="ambient-head">
+                  <span>🎧 أصوات التركيز المحيطية</span>
+                  {ambientSound && (
+                    <button
+                      type="button"
+                      className="ambient-stop-btn"
+                      onClick={() => toggleAmbientSound(ambientSound)}
+                    >
+                      إيقاف الصوت ✕
+                    </button>
+                  )}
+                </div>
+                <div className="ambient-grid">
+                  <button
+                    type="button"
+                    className={`ambient-btn ${ambientSound === "rain" ? "active" : ""}`}
+                    onClick={() => toggleAmbientSound("rain")}
+                  >
+                    <span className="ambient-emoji">🌧️</span>
+                    <b>صوت المطر</b>
+                    <small>مطر هادئ</small>
+                  </button>
+                  <button
+                    type="button"
+                    className={`ambient-btn ${ambientSound === "fire" ? "active" : ""}`}
+                    onClick={() => toggleAmbientSound("fire")}
+                  >
+                    <span className="ambient-emoji">🔥</span>
+                    <b>صوت النار</b>
+                    <small>موقد دافئ</small>
+                  </button>
+                  <button
+                    type="button"
+                    className={`ambient-btn ${ambientSound === "alpha10" ? "active" : ""}`}
+                    onClick={() => toggleAmbientSound("alpha10")}
+                  >
+                    <span className="ambient-emoji">🧠</span>
+                    <b>ألفا 10 هيرتز</b>
+                    <small>موجات التركيز</small>
+                  </button>
+                </div>
+                <div className="ambient-volume">
+                  <span>🔊 مستوى الصوت</span>
+                  <input
+                    type="range"
+                    min="0.05"
+                    max="1"
+                    step="0.05"
+                    value={ambientVolume}
+                    onChange={(e) => handleAmbientVolume(e.target.value)}
+                    aria-label="مستوى صوت التركيز"
+                  />
+                  <b>{Math.round(ambientVolume * 100)}%</b>
+                </div>
               </div>
 
               <div style={{ marginTop: "32px", borderTop: "1px solid var(--line)", paddingTop: "20px", display: "flex", justifyContent: "space-around" }}>
